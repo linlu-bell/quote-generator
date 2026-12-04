@@ -142,7 +142,10 @@
     background: #fff;
     color: #9a8ab8;
     border: 1px solid #e6dcf2;
+    cursor: pointer;
+    font-family: inherit;
   }
+  .item-card-head .tax-badge:hover { border-color: var(--blue); color: var(--purple); }
   .pdf-btn {
     width: 100%;
     padding: 12px;
@@ -481,6 +484,14 @@ function addItem() {
   render();
 }
 
+function toggleTax(uid) {
+  const item = items.find(i => i.uid === uid);
+  if (!item) return;
+  item.taxIncluded = !item.taxIncluded;
+  renderItemsList();
+  render();
+}
+
 function removeItem(uid) {
   items = items.filter(i => i.uid !== uid);
   renderItemsList();
@@ -504,7 +515,7 @@ function renderItemsList() {
     <div class="item-card">
       <div class="item-card-head">
         <span class="name">${item.name}</span>
-        <span class="tax-badge">${item.taxIncluded ? '已含稅' : '稅外加'}</span>
+        <button type="button" class="tax-badge" title="點一下切換含稅／稅外加" onclick="toggleTax(${item.uid})">${item.taxIncluded ? '已含稅' : '稅外加'} ⇄</button>
       </div>
       <div class="row2">
         <div>
